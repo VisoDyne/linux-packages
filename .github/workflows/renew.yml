@@ -1,0 +1,60 @@
+name: Renew
+
+on:
+  schedule:
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renew
+
+jobs:
+  renew:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      KEY: B83BDCB9F63F0D52FEB70BBECE2D0B4E51315E75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+
+      - name: Sign
+        env:
+          SUBKEY: ${{ secrets.SIGNING_SUBKEY }}
+          PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: |
+          shopt -s nullglob
+          releases=(apt/dists/*/Release)
+          if [ ${#releases[@]} -eq 0 ]; then
+            echo "::notice::Nothing to renew."
+            exit 0
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          pass="$RUNNER_TEMP/passphrase"
+          install -d -m 700 "$GNUPGHOME"
+          printf '%s\n' "$PASSPHRASE" > "$pass"
+          printf '%s\n' "$SUBKEY" | gpg --batch --quiet --import
+          sign() { gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file "$pass" --local-user "$KEY" --digest-algo SHA512 "$@"; }
+          now=$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S UTC')
+          until=$(LC_ALL=C date -u -d '+90 days' '+%a, %d %b %Y %H:%M:%S UTC')
+          for r in "${releases[@]}"; do
+            d=$(dirname "$r")
+            sed -i -e '/^Valid-Until:/d' -e "s/^Date: .*/Date: $now\nValid-Until: $until/" "$r"
+            grep -q '^Valid-Until:' "$r"
+            sign --clearsign --output "$d/InRelease" "$r"
+            sign --armor --detach-sign --output "$d/Release.gpg" "$r"
+            gpgv --keyring ./visodyne-archive-keyring.gpg "$d/InRelease"
+            gpgv --keyring ./visodyne-archive-keyring.gpg "$d/Release.gpg" "$r"
+          done
+          gpgconf --kill all
+          rm -rf "$GNUPGHOME" "$pass"
+
+      - name: Push
+        run: |
+          git diff --quiet && exit 0
+          git -c user.name=VisoDyne -c user.email=289345344+VisoDyne@users.noreply.github.com commit -qam "Renew metadata"
+          git push

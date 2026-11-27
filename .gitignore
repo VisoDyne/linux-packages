@@ -1,3 +1,10 @@
 /*
 !/CNAME
 !/README.md
+!/.nojekyll
+!/.github/
+!/KEY-FINGERPRINT.txt
+!/visodyne-archive-keyring.asc
+!/visodyne-archive-keyring.gpg
+!/apt/
+!/rpm/
