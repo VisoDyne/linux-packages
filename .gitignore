@@ -6,5 +6,6 @@
 !/KEY-FINGERPRINT.txt
 !/visodyne-archive-keyring.asc
 !/visodyne-archive-keyring.gpg
+!/install.sh
 !/apt/
 !/rpm/
