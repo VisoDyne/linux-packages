@@ -1,0 +1,8 @@
+Origin: VisoDyne
+Label: VisoDyne
+Archive: noble
+Suite: noble
+Codename: noble
+Architecture: amd64
+Component: main
+Acquire-By-Hash: yes

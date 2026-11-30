@@ -1,0 +1,20 @@
+Package: visodyne-battery-monitor
+Priority: optional
+Section: utils
+Installed-Size: 19998
+Maintainer: VisoDyne <contact@visodyne.com>
+Architecture: amd64
+Version: 1.28
+Depends: libc6 (>= 2.34), libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0
+Filename: pool/main/v/visodyne-battery-monitor/visodyne-battery-monitor_1.28_amd64.deb
+Size: 7377442
+MD5sum: 9ceca13ab4d63a17b36fb66a7394dad1
+SHA1: c89998d778f33f6448adcf6dccfdb4f3ec306759
+SHA256: 393789c5b9271779bdefaf0f3baba98d14c6fe5ec59d5a36f4fbee9e335e6d1e
+SHA512: a48f993197294637ce126d866a846f43182b65ed3d5c47e895937740bfc3965e58d96190c937a6706c0a948dd5c93e87ec318dba1018faf2c9a719fee83a80ba
+Description: Monitor battery levels of wireless peripherals
+ Tracks battery levels of Bluetooth headphones, mice, keyboards and
+ controllers from a desktop window and system tray, with low-battery
+ notifications. Updates are delivered by the system package manager.
+Homepage: https://visodyne.com/battery-monitor
+

@@ -1,0 +1,8 @@
+# Optional: never let this repository replace packages it does not own.
+Package: *
+Pin: origin packages.visodyne.com
+Pin-Priority: 100
+
+Package: visodyne-battery-monitor
+Pin: origin packages.visodyne.com
+Pin-Priority: 500

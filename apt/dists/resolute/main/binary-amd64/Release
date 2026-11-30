@@ -1,0 +1,8 @@
+Origin: VisoDyne
+Label: VisoDyne
+Archive: resolute
+Suite: resolute
+Codename: resolute
+Architecture: amd64
+Component: main
+Acquire-By-Hash: yes
